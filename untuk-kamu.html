@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>haii bebbb!! ♡</title>
+  <meta name="description" content="ada sesuatu nih buat kamu, tapi bentar yaa..." />
+
+  <!-- Google Fonts: Cormorant Garamond, Caveat, dan Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            hand: ['"Caveat"', 'cursive'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            cream: '#fdf7f2',
+            'cream-deep': '#fbf1ea',
+            blush: '#f3cfd6',
+            rose: '#e8b4c0',
+            burgundy: '#6b2333',
+            'burgundy-dark': '#4e1724',
+            ink: '#43252c',
+            muted: '#876069',
+          },
+          boxShadow: {
+            romantic: '0 20px 50px -18px rgba(107, 35, 51, 0.25)',
+            soft: '0 12px 30px -12px rgba(107, 35, 51, 0.18)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --cream: #fdf7f2;
+      --cream-deep: #fbf1ea;
+      --blush: #f3cfd6;
+      --rose: #e8b4c0;
+      --burgundy: #6b2333;
+      --burgundy-dark: #4e1724;
+      --ink: #43252c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 12% 16%, rgba(243, 207, 214, 0.65) 0%, transparent 42%),
+        radial-gradient(circle at 88% 14%, rgba(232, 180, 192, 0.45) 0%, transparent 38%),
+        radial-gradient(circle at 82% 88%, rgba(107, 35, 51, 0.11) 0%, transparent 44%),
+        radial-gradient(circle at 15% 84%, rgba(243, 207, 214, 0.5) 0%, transparent 45%),
+        linear-gradient(155deg, var(--cream) 0%, var(--cream-deep) 52%, #f7e6e9 100%);
+      background-attachment: fixed;
+    }
+
+    /* Canvas untuk bintang kecil, sparkle, dan floating hearts halus */
+    #dreamy-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Transisi antar halaman */
+    .page-view {
+      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .page-hidden {
+      opacity: 0;
+      transform: translateY(18px);
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      visibility: hidden;
+    }
+
+    .page-active {
+      opacity: 1;
+      transform: translateY(0);
+      position: relative;
+      visibility: visible;
+    }
+
+    /* Tombol utama bernuansa burgundy romantis */
+    .btn-romantic {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.9rem;
+      border-radius: 9999px;
+      border: 1px solid rgba(253, 247, 242, 0.55);
+      background: linear-gradient(135deg, #7f2d3f 0%, #6b2333 55%, #4e1724 100%);
+      color: #fdf7f2;
+      font-weight: 600;
+      font-size: 0.96rem;
+      letter-spacing: 0.015em;
+      cursor: pointer;
+      box-shadow:
+        0 12px 28px -10px rgba(78, 23, 36, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn-romantic:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+      box-shadow:
+        0 16px 34px -10px rgba(78, 23, 36, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-romantic:active {
+      transform: translateY(0) scale(0.97);
+    }
+
+    .btn-ghost-romantic {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.65rem 1.35rem;
+      border-radius: 9999px;
+      border: 1px solid rgba(107, 35, 51, 0.24);
+      background: rgba(253, 247, 242, 0.72);
+      color: var(--burgundy);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: all 0.22s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn-ghost-romantic:hover {
+      background: rgba(255, 255, 255, 0.95);
+      border-color: rgba(107, 35, 51, 0.42);
+      transform: translateY(-1px);
+    }
+
+    /* Animasi denyut lembut */
+    @keyframes soft-pulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 12px 28px -10px rgba(78, 23, 36, 0.5);
+      }
+      50% {
+        transform: scale(1.03);
+        box-shadow: 0 16px 36px -8px rgba(78, 23, 36, 0.65);
+      }
+    }
+
+    .animate-soft-pulse {
+      animation: soft-pulse 2.7s ease-in-out infinite;
+    }
+
+    /* Animasi fade up */
+    @keyframes fade-up {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fade-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Kursor typewriter */
+    @keyframes caret-blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .animate-caret {
+      animation: caret-blink 0.9s step-end infinite;
+    }
+
+    /* Amplop / Hidden Photo Card */
+    .photo-envelope {
+      background: linear-gradient(160deg, rgba(255, 250, 246, 0.92) 0%, rgba(247, 224, 229, 0.85) 100%);
+      border: 1px solid rgba(107, 35, 51, 0.16);
+      box-shadow: 0 16px 38px -18px rgba(78, 23, 36, 0.25);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .photo-envelope:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 22px 44px -18px rgba(78, 23, 36, 0.32);
+    }
+
+    .envelope-flap {
+      background: linear-gradient(180deg, rgba(243, 207, 214, 0.95) 0%, rgba(232, 180, 192, 0.78) 100%);
+      clip-path: polygon(0 0, 50% 62%, 100% 0);
+      transform-origin: top center;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+    }
+
+    .photo-card.is-open .envelope-closed {
+      display: none;
+    }
+
+    .photo-card .envelope-opened {
+      display: none;
+    }
+
+    .photo-card.is-open .envelope-opened {
+      display: block;
+      animation: unfold-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes unfold-in {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Animasi Buket Bunga (seolah diberikan perlahan) */
+    @keyframes bouquet-offer {
+      0% {
+        opacity: 0;
+        transform: translateY(34px) scale(0.88);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .bouquet-appear {
+      opacity: 0;
+    }
+
+    .bouquet-appear.is-visible {
+      animation: bouquet-offer 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Animasi floating lembut untuk love & sparkle di sekitar buket */
+    @keyframes float-gentle {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-9px);
+      }
+    }
+
+    @keyframes sparkle-twinkle {
+      0%, 100% {
+        opacity: 0.25;
+        transform: scale(0.8);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.18);
+      }
+    }
+
+    .float-slow-1 { animation: float-gentle 3.8s ease-in-out infinite; }
+    .float-slow-2 { animation: float-gentle 4.5s ease-in-out infinite 0.7s; }
+    .float-slow-3 { animation: float-gentle 3.4s ease-in-out infinite 1.2s; }
+
+    .sparkle-1 { animation: sparkle-twinkle 2.6s ease-in-out infinite; }
+    .sparkle-2 { animation: sparkle-twinkle 3.2s ease-in-out infinite 0.8s; }
+    .sparkle-3 { animation: sparkle-twinkle 2.4s ease-in-out infinite 1.5s; }
+    .sparkle-4 { animation: sparkle-twinkle 3.6s ease-in-out infinite 0.3s; }
+
+    /* Equalizer kecil di tombol musik */
+    @keyframes eq-bar-anim {
+      0%, 100% { height: 5px; }
+      50% { height: 13px; }
+    }
+
+    .eq-bar {
+      width: 2.5px;
+      height: 5px;
+      border-radius: 999px;
+      background-color: #fdf7f2;
+      transition: height 0.2s ease;
+    }
+
+    .music-playing .eq-bar:nth-child(1) { animation: eq-bar-anim 0.85s ease-in-out infinite; }
+    .music-playing .eq-bar:nth-child(2) { animation: eq-bar-anim 0.65s ease-in-out infinite 0.2s; }
+    .music-playing .eq-bar:nth-child(3) { animation: eq-bar-anim 0.9s ease-in-out infinite 0.35s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-soft-pulse,
+      .animate-fade-up,
+      .animate-caret,
+      .bouquet-appear.is-visible,
+      .float-slow-1,
+      .float-slow-2,
+      .float-slow-3,
+      .sparkle-1,
+      .sparkle-2,
+      .sparkle-3,
+      .sparkle-4,
+      .music-playing .eq-bar {
+        animation: none !important;
+      }
+      .bouquet-appear.is-visible {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body class="relative min-h-screen antialiased selection:bg-blush selection:text-burgundy-dark">
+
+  <!-- Background Bintang, Sparkle, dan Floating Hearts -->
+  <canvas id="dreamy-canvas" aria-hidden="true"></canvas>
+
+  <!-- Backsound: Bergema Sampai Selamanya — Nadhif Basalamah -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="./bergema%20sampai%20selamanya.mp3" type="audio/mpeg" />
+    <source src="bergema sampai selamanya.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Tombol Kontrol Musik Melayang (Pojok Kanan Atas) -->
+  <div class="fixed right-3 top-3 z-30 flex flex-col items-end gap-2 sm:right-6 sm:top-5">
+    <div class="flex items-center gap-2.5 rounded-full border border-burgundy/15 bg-cream/85 py-1.5 pl-3.5 pr-1.5 shadow-soft backdrop-blur-md">
+      <div class="text-right leading-tight">
+        <p class="max-w-[138px] truncate text-[11px] font-bold text-burgundy sm:max-w-[175px]">
+          Bergema Sampai Selamanya
+        </p>
+        <p id="music-status" class="text-[10px] font-medium text-muted">
+          ketuk untuk putar
+        </p>
+      </div>
+      <button
+        id="btn-music-toggle"
+        type="button"
+        aria-label="Putar atau jeda musik"
+        class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#7f2d3f] to-[#4e1724] text-cream shadow-sm transition hover:scale-105 active:scale-95"
+      >
+        <span id="eq-bars" class="hidden items-end gap-[2.5px]">
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+        </span>
+        <svg id="play-icon" class="ml-0.5 h-3.5 w-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M8 5v14l11-7z" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Fallback Audio Lokal (hanya muncul jika browser benar-benar gagal memuat file) -->
+    <div
+      id="music-fallback"
+      class="hidden max-w-[260px] rounded-2xl border border-burgundy/15 bg-cream/95 px-3.5 py-2.5 text-right text-[11px] leading-snug text-ink shadow-soft backdrop-blur-md"
+    >
+      <p class="font-medium text-burgundy-dark">
+        Audio <code class="rounded bg-blush/50 px-1">bergema sampai selamanya.mp3</code> gagal dimuat.
+      </p>
+      <label class="mt-2 inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-burgundy px-3 py-1 text-[10px] font-semibold text-cream transition hover:bg-burgundy-dark">
+        <span>pilih file lokal</span>
+        <input id="local-audio-input" type="file" accept="audio/*" class="sr-only" />
+      </label>
+    </div>
+  </div>
+
+  <!-- Wadah Utama (SPA tanpa reload agar musik tetap berjalan) -->
+  <main class="relative z-10 mx-auto flex min-h-screen w-full max-w-4xl flex-col items-center justify-center px-5 pb-16 pt-20 sm:px-8">
+
+    <!-- ================================================
+         HALAMAN 1 — OPENING
+         ================================================ -->
+    <section
+      id="page-1"
+      class="page-view page-active flex w-full max-w-xl flex-col items-center text-center"
+    >
+      <!-- Ornamen bunga tipis kecil -->
+      <svg class="mb-3 h-7 w-24 text-burgundy/55" viewBox="0 0 120 28" fill="none" aria-hidden="true">
+        <path d="M8 14H46M74 14H112" stroke="currentColor" stroke-width="1" stroke-linecap="round" />
+        <path d="M60 6C62.5 10.5 65.5 12.5 70 14C65.5 15.5 62.5 17.5 60 22C57.5 17.5 54.5 15.5 50 14C54.5 12.5 57.5 10.5 60 6Z" fill="#e8b4c0" stroke="currentColor" stroke-width="0.9" />
+      </svg>
+
+      <h1 class="font-display text-5xl font-semibold italic leading-none text-burgundy sm:text-7xl">
+        haii bebbb!!
+      </h1>
+
+      <p class="mt-5 text-sm font-medium text-ink/80 sm:text-base">
+        ada sesuatu nih buat kamu, tapi bentar yaa...
+      </p>
+
+      <!-- Trigger Awal -->
+      <div id="opening-trigger" class="mt-9 flex flex-col items-center">
+        <button
+          id="btn-curious"
+          type="button"
+          class="btn-romantic animate-soft-pulse"
+        >
+          klik kalau kamu penasaran ♡
+        </button>
+        <p class="mt-4 font-hand text-xl text-muted">
+          psst... there's something i wanna tell you
+        </p>
+      </div>
+
+      <!-- Card Gombalan (muncul setelah tombol diklik) -->
+      <div
+        id="opening-card"
+        class="mt-9 hidden w-full animate-fade-up rounded-3xl border border-burgundy/15 bg-cream/85 px-6 py-8 shadow-romantic backdrop-blur-md sm:px-10"
+      >
+        <p
+          aria-label='ktnya dunia ini luas, bnyak bnget orng yg bisa kita temui, tpi nth knpa dari skian bnyak orng itu, ada satu orng yg slalu berhasil bkin aku senyum" sendiri, lucuuu yaak hihiii ♡'
+          class="min-h-[8.5rem] font-hand text-[1.65rem] leading-relaxed text-burgundy-dark sm:min-h-[7rem] sm:text-[1.9rem]"
+        >
+          <span aria-hidden="true">
+            <span id="typewriter-output"></span><span id="typewriter-caret" class="animate-caret ml-0.5 inline-block text-burgundy">|</span>
+          </span>
+        </p>
+
+        <div id="page1-next-wrap" class="mt-7 hidden justify-center">
+          <button
+            id="btn-to-page2"
+            type="button"
+            class="btn-romantic animate-fade-up"
+          >
+            next ♡
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================
+         HALAMAN 2 — HIDDEN PHOTOS
+         ================================================ -->
+    <section
+      id="page-2"
+      class="page-view page-hidden flex w-full max-w-3xl flex-col items-center text-center"
+    >
+      <p class="font-hand text-2xl text-burgundy/80">little moments</p>
+      <h2 class="mt-1 font-display text-4xl font-semibold italic text-burgundy sm:text-5xl">
+        potongan kecil yang bikin senyum
+      </h2>
+      <p class="mt-3 max-w-md text-sm text-ink/75">
+        ketuk tiap amplopnya buat buka foto tersembunyinya yaa ♡
+      </p>
+
+      <!-- Grid 3 Amplop / Card Foto -->
+      <div class="mt-9 grid w-full grid-cols-1 gap-6 md:grid-cols-3 md:items-start">
+
+        <!-- FOTO 1: foto-ke1.jpeg -->
+        <article class="photo-card flex flex-col" data-card="1">
+          <div class="photo-envelope relative overflow-hidden rounded-3xl p-4">
+            <button
+              type="button"
+              class="envelope-closed flex w-full cursor-pointer flex-col items-center justify-center py-9 text-center"
+              aria-expanded="false"
+            >
+              <div class="envelope-flap pointer-events-none absolute inset-x-0 top-0 h-20 opacity-85"></div>
+              <div class="relative z-10 flex h-12 w-12 items-center justify-center rounded-full border border-cream bg-burgundy text-cream shadow-md">
+                <span class="text-lg leading-none">♡</span>
+              </div>
+              <span class="mt-4 font-display text-2xl italic text-burgundy">foto 01</span>
+              <span class="mt-1 text-xs font-medium text-muted">ketuk untuk membuka</span>
+            </button>
+
+            <div class="envelope-opened text-left">
+              <div class="relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-burgundy/10 bg-cream-deep">
+                <img
+                  src="foto-ke1.jpeg"
+                  alt="Foto kenangan 1"
+                  class="h-full w-full object-cover"
+                  onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                />
+                <div class="hidden flex h-full w-full flex-col items-center justify-center p-5 text-center">
+                  <span class="text-2xl text-burgundy/50">♡</span>
+                  <p class="mt-2 text-xs font-semibold text-burgundy">taruh file foto di folder yang sama</p>
+                  <code class="mt-1 rounded-lg bg-blush/50 px-2 py-1 text-[11px] text-burgundy-dark">foto-ke1.jpeg</code>
+                </div>
+              </div>
+              <p class="mt-4 font-hand text-[1.35rem] leading-snug text-ink">
+                dipapp aduhh lucuu bngett adaa lopp" nyaa, gantengg
+              </p>
+              <button
+                type="button"
+                class="btn-close-card mt-4 w-full rounded-full border border-burgundy/20 bg-white/70 py-2 text-xs font-semibold text-burgundy transition hover:bg-white"
+              >
+                tutup lagi
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- FOTO 2: foto-ke2.jpeg -->
+        <article class="photo-card flex flex-col" data-card="2">
+          <div class="photo-envelope relative overflow-hidden rounded-3xl p-4">
+            <button
+              type="button"
+              class="envelope-closed flex w-full cursor-pointer flex-col items-center justify-center py-9 text-center"
+              aria-expanded="false"
+            >
+              <div class="envelope-flap pointer-events-none absolute inset-x-0 top-0 h-20 opacity-85"></div>
+              <div class="relative z-10 flex h-12 w-12 items-center justify-center rounded-full border border-cream bg-burgundy text-cream shadow-md">
+                <span class="text-lg leading-none">♡</span>
+              </div>
+              <span class="mt-4 font-display text-2xl italic text-burgundy">foto 02</span>
+              <span class="mt-1 text-xs font-medium text-muted">ketuk untuk membuka</span>
+            </button>
+
+            <div class="envelope-opened text-left">
+              <div class="relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-burgundy/10 bg-cream-deep">
+                <img
+                  src="foto-ke2.jpeg"
+                  alt="Foto kenangan 2"
+                  class="h-full w-full object-cover"
+                  onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                />
+                <div class="hidden flex h-full w-full flex-col items-center justify-center p-5 text-center">
+                  <span class="text-2xl text-burgundy/50">♡</span>
+                  <p class="mt-2 text-xs font-semibold text-burgundy">taruh file foto di folder yang sama</p>
+                  <code class="mt-1 rounded-lg bg-blush/50 px-2 py-1 text-[11px] text-burgundy-dark">foto-ke2.jpeg</code>
+                </div>
+              </div>
+              <p class="mt-4 font-hand text-[1.35rem] leading-snug text-ink">
+                yngg tdii kurang effort ktnya cihh, ga ekspekk siee tpi cuuu bngetss, apa ga pgel tu leher 😭
+              </p>
+              <button
+                type="button"
+                class="btn-close-card mt-4 w-full rounded-full border border-burgundy/20 bg-white/70 py-2 text-xs font-semibold text-burgundy transition hover:bg-white"
+              >
+                tutup lagi
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- FOTO 3: foto-ke3.jpeg -->
+        <article class="photo-card flex flex-col" data-card="3">
+          <div class="photo-envelope relative overflow-hidden rounded-3xl p-4">
+            <button
+              type="button"
+              class="envelope-closed flex w-full cursor-pointer flex-col items-center justify-center py-9 text-center"
+              aria-expanded="false"
+            >
+              <div class="envelope-flap pointer-events-none absolute inset-x-0 top-0 h-20 opacity-85"></div>
+              <div class="relative z-10 flex h-12 w-12 items-center justify-center rounded-full border border-cream bg-burgundy text-cream shadow-md">
+                <span class="text-lg leading-none">♡</span>
+              </div>
+              <span class="mt-4 font-display text-2xl italic text-burgundy">foto 03</span>
+              <span class="mt-1 text-xs font-medium text-muted">ketuk untuk membuka</span>
+            </button>
+
+            <div class="envelope-opened text-left">
+              <div class="relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-burgundy/10 bg-cream-deep">
+                <img
+                  src="foto-ke3.jpeg"
+                  alt="Foto kenangan 3"
+                  class="h-full w-full object-cover"
+                  onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                />
+                <div class="hidden flex h-full w-full flex-col items-center justify-center p-5 text-center">
+                  <span class="text-2xl text-burgundy/50">♡</span>
+                  <p class="mt-2 text-xs font-semibold text-burgundy">taruh file foto di folder yang sama</p>
+                  <code class="mt-1 rounded-lg bg-blush/50 px-2 py-1 text-[11px] text-burgundy-dark">foto-ke3.jpeg</code>
+                </div>
+              </div>
+              <p class="mt-4 font-hand text-[1.28rem] leading-snug text-ink">
+                hihii our first datee♡, kee mixuee ngobroll" mines ujan sibak taek lah trus ngelindengg kije", jujurlyy pen med"an wkwwk, tpi kiap bjir kene angin but it's okeii ak nyman wheeheh, ngomong kek ngerap bjir, wangii, pen peluk tpi gengsi tinggii, tutor lawan gengsi awokaowk, klo mw pgang tngan yo tudepp atau ga lngsung ambil ja eaaa welll, dah gtu ja awkkw dah bingung, mwahh♡
+              </p>
+              <button
+                type="button"
+                class="btn-close-card mt-4 w-full rounded-full border border-burgundy/20 bg-white/70 py-2 text-xs font-semibold text-burgundy transition hover:bg-white"
+              >
+                tutup lagi
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-3">
+        <button id="btn-back-to-page1" type="button" class="btn-ghost-romantic">
+          ← kembali
+        </button>
+        <button id="btn-to-page3" type="button" class="btn-romantic">
+          next ♡
+        </button>
+      </div>
+    </section>
+
+    <!-- ================================================
+         HALAMAN 3 — CLOSING & FLOWER BOUQUET
+         ================================================ -->
+    <section
+      id="page-3"
+      class="page-view page-hidden flex w-full max-w-xl flex-col items-center text-center"
+    >
+      <!-- Ilustrasi SVG Buket Bunga Artistik Berlapis -->
+      <div id="bouquet-container" class="bouquet-appear relative mx-auto w-full max-w-[300px] sm:max-w-[340px]">
+        <!-- Sparkle & floating hearts lembut di sekitar buket -->
+        <svg class="sparkle-1 pointer-events-none absolute left-4 top-8 h-5 w-5 text-burgundy/65" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" />
+        </svg>
+        <svg class="sparkle-2 pointer-events-none absolute right-5 top-12 h-4 w-4 text-rose" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" />
+        </svg>
+        <svg class="sparkle-3 pointer-events-none absolute bottom-28 left-2 h-3.5 w-3.5 text-white drop-shadow" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" />
+        </svg>
+        <svg class="sparkle-4 pointer-events-none absolute bottom-24 right-4 h-4 w-4 text-burgundy/50" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" />
+        </svg>
+
+        <span class="float-slow-1 pointer-events-none absolute left-8 top-2 text-lg text-white drop-shadow">♡</span>
+        <span class="float-slow-2 pointer-events-none absolute right-9 top-3 text-base text-rose">♡</span>
+        <span class="float-slow-3 pointer-events-none absolute right-2 top-28 text-sm text-burgundy/60">♡</span>
+
+        <!-- Buket Bunga SVG (pink muda, soft peach, cream, sentuhan burgundy, daun hijau lembut, kertas & pita) -->
+        <svg viewBox="0 0 360 390" class="h-auto w-full drop-shadow-[0_18px_28px_rgba(78,23,36,0.18)]" role="img" aria-label="Ilustrasi buket bunga romantis">
+          <defs>
+            <linearGradient id="paper-back" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f6e9df" />
+              <stop offset="100%" stop-color="#e5cbbd" />
+            </linearGradient>
+            <linearGradient id="paper-front" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fdf7f2" />
+              <stop offset="100%" stop-color="#ebd7cc" />
+            </linearGradient>
+            <linearGradient id="paper-burgundy" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#7f2d3f" />
+              <stop offset="100%" stop-color="#4e1724" />
+            </linearGradient>
+            <radialGradient id="petal-pink" cx="40%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#fde8ed" />
+              <stop offset="55%" stop-color="#f3cfd6" />
+              <stop offset="100%" stop-color="#d892a3" />
+            </radialGradient>
+            <radialGradient id="petal-peach" cx="40%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#fff2e6" />
+              <stop offset="55%" stop-color="#f7cfb8" />
+              <stop offset="100%" stop-color="#e3a78b" />
+            </radialGradient>
+            <radialGradient id="petal-cream" cx="45%" cy="40%" r="65%">
+              <stop offset="0%" stop-color="#fffdf9" />
+              <stop offset="65%" stop-color="#f6ebe1" />
+              <stop offset="100%" stop-color="#e1cdbf" />
+            </radialGradient>
+            <radialGradient id="petal-burgundy" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#a24357" />
+              <stop offset="55%" stop-color="#6b2333" />
+              <stop offset="100%" stop-color="#45121e" />
+            </radialGradient>
+            <linearGradient id="leaf-grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#8fa68e" />
+              <stop offset="100%" stop-color="#5d7560" />
+            </linearGradient>
+            <linearGradient id="ribbon-grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#8c3246" />
+              <stop offset="50%" stop-color="#6b2333" />
+              <stop offset="100%" stop-color="#4e1724" />
+            </linearGradient>
+          </defs>
+
+          <!-- Kertas pembungkus belakang -->
+          <path d="M180 345 L72 152 L134 96 L180 124 L226 96 L288 152 Z" fill="url(#paper-back)" />
+          <path d="M180 345 L88 168 L138 122 L222 122 L272 168 Z" fill="url(#paper-burgundy)" opacity="0.22" />
+
+          <!-- Daun hijau lembut di belakang bunga -->
+          <g fill="url(#leaf-grad)">
+            <ellipse cx="110" cy="148" rx="14" ry="34" transform="rotate(-48 110 148)" />
+            <ellipse cx="250" cy="148" rx="14" ry="34" transform="rotate(48 250 148)" />
+            <ellipse cx="132" cy="108" rx="12" ry="30" transform="rotate(-28 132 108)" />
+            <ellipse cx="228" cy="108" rx="12" ry="30" transform="rotate(28 228 108)" />
+            <ellipse cx="180" cy="92" rx="12" ry="28" />
+            <ellipse cx="98" cy="182" rx="12" ry="28" transform="rotate(-62 98 182)" />
+            <ellipse cx="262" cy="182" rx="12" ry="28" transform="rotate(62 262 182)" />
+          </g>
+
+          <!-- Tangkai halus -->
+          <g stroke="#5d7560" stroke-width="2.5" fill="none" stroke-linecap="round">
+            <path d="M148 170 Q168 235 178 295" />
+            <path d="M212 170 Q192 235 182 295" />
+            <path d="M180 130 L180 295" />
+          </g>
+
+          <!-- Baby's breath (bunga kecil putih cream) -->
+          <g fill="#fffbf6" opacity="0.95">
+            <circle cx="112" cy="128" r="4" />
+            <circle cx="122" cy="120" r="3" />
+            <circle cx="104" cy="136" r="2.8" />
+            <circle cx="248" cy="126" r="4" />
+            <circle cx="238" cy="118" r="3" />
+            <circle cx="256" cy="135" r="2.8" />
+            <circle cx="155" cy="94" r="3.5" />
+            <circle cx="205" cy="95" r="3.5" />
+            <circle cx="122" cy="188" r="3.2" />
+            <circle cx="238" cy="188" r="3.2" />
+          </g>
+
+          <!-- Mawar Burgundy (kiri atas) -->
+          <g transform="translate(132 138)">
+            <circle cx="0" cy="-14" r="15" fill="url(#petal-burgundy)" />
+            <circle cx="14" cy="-4" r="15" fill="url(#petal-burgundy)" />
+            <circle cx="10" cy="12" r="15" fill="url(#petal-burgundy)" />
+            <circle cx="-10" cy="12" r="15" fill="url(#petal-burgundy)" />
+            <circle cx="-14" cy="-4" r="15" fill="url(#petal-burgundy)" />
+            <circle cx="0" cy="0" r="13" fill="#7d2c3e" />
+            <path d="M-7 0 C-7 -6, 6 -7, 7 0 C7 6, -4 8, -4 2 C-4 -2, 3 -3, 3 1" stroke="#f3cfd6" stroke-width="1.3" fill="none" stroke-linecap="round" opacity="0.55" />
+          </g>
+
+          <!-- Mawar Soft Peach (kanan atas) -->
+          <g transform="translate(226 140)">
+            <circle cx="0" cy="-15" r="15" fill="url(#petal-peach)" />
+            <circle cx="15" cy="-4" r="15" fill="url(#petal-peach)" />
+            <circle cx="10" cy="13" r="15" fill="url(#petal-peach)" />
+            <circle cx="-10" cy="13" r="15" fill="url(#petal-peach)" />
+            <circle cx="-15" cy="-4" r="15" fill="url(#petal-peach)" />
+            <circle cx="0" cy="0" r="13" fill="#f2bfa5" />
+            <path d="M-6 1 C-6 -5, 6 -6, 6 1 C6 6, -3 7, -3 2" stroke="#fff7f0" stroke-width="1.4" fill="none" stroke-linecap="round" opacity="0.8" />
+          </g>
+
+          <!-- Peony Cream (tengah atas) -->
+          <g transform="translate(180 120)">
+            <circle cx="0" cy="-18" r="16" fill="url(#petal-cream)" />
+            <circle cx="16" cy="-6" r="16" fill="url(#petal-cream)" />
+            <circle cx="12" cy="13" r="16" fill="url(#petal-cream)" />
+            <circle cx="-12" cy="13" r="16" fill="url(#petal-cream)" />
+            <circle cx="-16" cy="-6" r="16" fill="url(#petal-cream)" />
+            <circle cx="0" cy="0" r="14" fill="#f7ece2" />
+            <circle cx="0" cy="0" r="6" fill="#e8c8a9" opacity="0.65" />
+          </g>
+
+          <!-- Mawar Pink Muda (kiri bawah) -->
+          <g transform="translate(136 190)">
+            <circle cx="0" cy="-16" r="16" fill="url(#petal-pink)" />
+            <circle cx="16" cy="-4" r="16" fill="url(#petal-pink)" />
+            <circle cx="11" cy="14" r="16" fill="url(#petal-pink)" />
+            <circle cx="-11" cy="14" r="16" fill="url(#petal-pink)" />
+            <circle cx="-16" cy="-4" r="16" fill="url(#petal-pink)" />
+            <circle cx="0" cy="0" r="13.5" fill="#e8b4c0" />
+            <path d="M-6 0 C-6 -6, 6 -6, 6 1 C6 6, -3 7, -3 2" stroke="#fdf7f2" stroke-width="1.4" fill="none" stroke-linecap="round" opacity="0.8" />
+          </g>
+
+          <!-- Mawar Burgundy (kanan bawah) -->
+          <g transform="translate(224 190)">
+            <circle cx="0" cy="-14" r="14.5" fill="url(#petal-burgundy)" />
+            <circle cx="14" cy="-3" r="14.5" fill="url(#petal-burgundy)" />
+            <circle cx="9" cy="12" r="14.5" fill="url(#petal-burgundy)" />
+            <circle cx="-9" cy="12" r="14.5" fill="url(#petal-burgundy)" />
+            <circle cx="-14" cy="-3" r="14.5" fill="url(#petal-burgundy)" />
+            <circle cx="0" cy="0" r="12" fill="#7d2c3e" />
+            <path d="M-5 0 C-5 -5, 5 -5, 5 1 C5 5, -3 6, -3 1" stroke="#f3cfd6" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0.6" />
+          </g>
+
+          <!-- Mawar Utama Besar Pink Muda & Cream (tengah fokus) -->
+          <g transform="translate(180 176)">
+            <circle cx="0" cy="-21" r="19" fill="url(#petal-pink)" />
+            <circle cx="20" cy="-6" r="19" fill="url(#petal-pink)" />
+            <circle cx="14" cy="16" r="19" fill="url(#petal-pink)" />
+            <circle cx="-14" cy="16" r="19" fill="url(#petal-pink)" />
+            <circle cx="-20" cy="-6" r="19" fill="url(#petal-pink)" />
+            <circle cx="0" cy="0" r="18" fill="url(#petal-cream)" opacity="0.82" />
+            <circle cx="0" cy="0" r="11" fill="#e8b4c0" />
+            <path d="M-6 0 C-6 -6, 6 -6, 6 1 C6 6, -3 7, -3 2" stroke="#fffaf6" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.85" />
+          </g>
+
+          <!-- Kertas pembungkus depan (lipatan kiri & kanan) -->
+          <path d="M180 352 L106 202 C136 218 160 228 180 232 Z" fill="url(#paper-front)" stroke="#d9bfb2" stroke-width="0.8" />
+          <path d="M180 352 L254 202 C224 218 200 228 180 232 Z" fill="url(#paper-front)" stroke="#d9bfb2" stroke-width="0.8" />
+          <path d="M180 352 L134 222 C158 232 202 232 226 222 Z" fill="#f3e3d8" opacity="0.92" />
+
+          <!-- Pita Burgundy Elegan di Bagian Ikatan -->
+          <g transform="translate(180 278)">
+            <path d="M-4 6 Q-24 38 -36 74 L-18 66 L-12 78 Q-6 42 0 12 Z" fill="url(#ribbon-grad)" />
+            <path d="M4 6 Q24 38 36 74 L18 66 L12 78 Q6 42 0 12 Z" fill="url(#ribbon-grad)" />
+            <path d="M-6 0 C-36 -26 -58 2 -40 20 C-28 32 -12 16 -4 6 Z" fill="url(#ribbon-grad)" />
+            <path d="M6 0 C36 -26 58 2 40 20 C28 32 12 16 4 6 Z" fill="url(#ribbon-grad)" />
+            <path d="M-12 0 C-30 -12 -40 0 -32 10" stroke="#f3cfd6" stroke-width="1.4" fill="none" opacity="0.45" stroke-linecap="round" />
+            <path d="M12 0 C30 -12 40 0 32 10" stroke="#f3cfd6" stroke-width="1.4" fill="none" opacity="0.45" stroke-linecap="round" />
+            <ellipse cx="0" cy="3" rx="10" ry="8.5" fill="#7f2d3f" stroke="#4e1724" stroke-width="1" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Pesan Penutup -->
+      <div class="mt-4 rounded-3xl border border-burgundy/15 bg-cream/85 px-6 py-7 shadow-romantic backdrop-blur-md sm:px-9">
+        <p class="font-hand text-[1.6rem] leading-relaxed text-burgundy-dark sm:text-[1.85rem]">
+          and that's all for nowww, makasii yaa uda hadir dan jdi salah satu alasan aku senyum" sendiri akhir-akhir iniii wlaupun baru bberapa hari wkwk, semoga masih ada banyaa cerita lucu yg bisa kita buat bareng" yaaa 🤍
+        </p>
+      </div>
+
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <button id="btn-back-to-page2" type="button" class="btn-ghost-romantic">
+          ← kembali ke foto
+        </button>
+        <button id="btn-restart" type="button" class="btn-romantic">
+          ulang dari awal ♡
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* ============================================================
+       KONFIGURASI TEKS & WAKTU
+       ============================================================ */
+    const OPENING_MESSAGE =
+      'ktnya dunia ini luas, bnyak bnget orng yg bisa kita temui, tpi nth knpa dari skian bnyak orng itu, ada satu orng yg slalu berhasil bkin aku senyum" sendiri, lucuuu yaak hihiii ♡';
+    const TYPEWRITER_SPEED_MS = 38;
+
+    /* ============================================================
+       KONTROL MUSIK ("Bergema Sampai Selamanya" — Nadhif Basalamah)
+       ============================================================ */
+    const bgMusic = document.getElementById('bg-music');
+    const btnMusicToggle = document.getElementById('btn-music-toggle');
+    const eqBars = document.getElementById('eq-bars');
+    const playIcon = document.getElementById('play-icon');
+    const musicStatus = document.getElementById('music-status');
+    const musicFallback = document.getElementById('music-fallback');
+    const localAudioInput = document.getElementById('local-audio-input');
+
+    bgMusic.volume = 0.4;
+    let isMusicPlaying = false;
+    let hasAudioError = false;
+    let currentBlobAudioUrl = null;
+
+    function updateMusicUI(playing) {
+      isMusicPlaying = playing;
+      if (playing) {
+        playIcon.classList.add('hidden');
+        eqBars.classList.remove('hidden');
+        eqBars.classList.add('flex', 'music-playing');
+        musicStatus.textContent = 'sedang diputar';
+      } else {
+        eqBars.classList.add('hidden');
+        eqBars.classList.remove('flex', 'music-playing');
+        playIcon.classList.remove('hidden');
+        musicStatus.textContent = hasAudioError ? 'gagal muat audio' : 'dijeda';
+      }
+    }
+
+    async function tryPlayMusic(revealFallbackOnError = false) {
+      try {
+        bgMusic.volume = 0.4;
+        await bgMusic.play();
+        hasAudioError = false;
+        musicFallback.classList.add('hidden');
+        updateMusicUI(true);
+      } catch (err) {
+        updateMusicUI(false);
+        if (revealFallbackOnError && hasAudioError) {
+          musicFallback.classList.remove('hidden');
+        }
+      }
+    }
+
+    function pauseMusic() {
+      bgMusic.pause();
+      updateMusicUI(false);
+    }
+
+    bgMusic.addEventListener('canplay', () => {
+      hasAudioError = false;
+      musicFallback.classList.add('hidden');
+    });
+
+    bgMusic.addEventListener('error', () => {
+      if (!currentBlobAudioUrl) {
+        hasAudioError = true;
+        updateMusicUI(false);
+      }
+    });
+
+    localAudioInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (currentBlobAudioUrl) {
+        URL.revokeObjectURL(currentBlobAudioUrl);
+      }
+      currentBlobAudioUrl = URL.createObjectURL(file);
+      bgMusic.removeAttribute('src');
+      bgMusic.querySelectorAll('source').forEach((s) => s.remove());
+      bgMusic.src = currentBlobAudioUrl;
+      bgMusic.load();
+      hasAudioError = false;
+      musicFallback.classList.add('hidden');
+      tryPlayMusic(false);
+    });
+
+    btnMusicToggle.addEventListener('click', () => {
+      if (isMusicPlaying) {
+        pauseMusic();
+      } else {
+        tryPlayMusic(true);
+      }
+    });
+
+    /* ============================================================
+       NAVIGASI ANTAR HALAMAN (TANPA RELOAD AGAR MUSIK TETAP JALAN)
+       ============================================================ */
+    const pages = {
+      1: document.getElementById('page-1'),
+      2: document.getElementById('page-2'),
+      3: document.getElementById('page-3'),
+    };
+    const bouquetContainer = document.getElementById('bouquet-container');
+
+    function goToPage(targetNumber) {
+      Object.entries(pages).forEach(([num, el]) => {
+        if (Number(num) === targetNumber) {
+          el.classList.remove('page-hidden');
+          el.classList.add('page-active');
+        } else {
+          el.classList.remove('page-active');
+          el.classList.add('page-hidden');
+        }
+      });
+
+      if (targetNumber === 3) {
+        bouquetContainer.classList.remove('is-visible');
+        void bouquetContainer.offsetWidth;
+        bouquetContainer.classList.add('is-visible');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ============================================================
+       HALAMAN 1: TYPEWRITER & TOMBOL PENASARAN
+       ============================================================ */
+    const btnCurious = document.getElementById('btn-curious');
+    const openingTrigger = document.getElementById('opening-trigger');
+    const openingCard = document.getElementById('opening-card');
+    const typewriterOutput = document.getElementById('typewriter-output');
+    const typewriterCaret = document.getElementById('typewriter-caret');
+    const page1NextWrap = document.getElementById('page1-next-wrap');
+    const btnToPage2 = document.getElementById('btn-to-page2');
+
+    let typingTimer = null;
+
+    function runTypewriter(text) {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      typewriterOutput.textContent = '';
+      typewriterCaret.classList.remove('hidden');
+      page1NextWrap.classList.add('hidden');
+      page1NextWrap.classList.remove('flex');
+
+      if (reducedMotion) {
+        typewriterOutput.textContent = text;
+        typewriterCaret.classList.add('hidden');
+        page1NextWrap.classList.remove('hidden');
+        page1NextWrap.classList.add('flex');
+        return;
+      }
+
+      const chars = Array.from(text);
+      let idx = 0;
+
+      clearInterval(typingTimer);
+      typingTimer = setInterval(() => {
+        idx += 1;
+        typewriterOutput.textContent = chars.slice(0, idx).join('');
+        if (idx >= chars.length) {
+          clearInterval(typingTimer);
+          typewriterCaret.classList.add('hidden');
+          page1NextWrap.classList.remove('hidden');
+          page1NextWrap.classList.add('flex');
+        }
+      }, TYPEWRITER_SPEED_MS);
+    }
+
+    btnCurious.addEventListener('click', () => {
+      openingTrigger.classList.add('hidden');
+      openingCard.classList.remove('hidden');
+      tryPlayMusic(true);
+      runTypewriter(OPENING_MESSAGE);
+    });
+
+    btnToPage2.addEventListener('click', () => goToPage(2));
+
+    /* ============================================================
+       HALAMAN 2: HIDDEN PHOTOS (BUKA/TUTUP AMPLOP)
+       ============================================================ */
+    document.querySelectorAll('.photo-card').forEach((card) => {
+      const openBtn = card.querySelector('.envelope-closed');
+      const closeBtn = card.querySelector('.btn-close-card');
+
+      openBtn.addEventListener('click', () => {
+        card.classList.add('is-open');
+        openBtn.setAttribute('aria-expanded', 'true');
+      });
+
+      closeBtn.addEventListener('click', () => {
+        card.classList.remove('is-open');
+        openBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    document.getElementById('btn-back-to-page1').addEventListener('click', () => goToPage(1));
+    document.getElementById('btn-to-page3').addEventListener('click', () => goToPage(3));
+
+    /* ============================================================
+       HALAMAN 3: NAVIGASI & ULANG DARI AWAL
+       ============================================================ */
+    document.getElementById('btn-back-to-page2').addEventListener('click', () => goToPage(2));
+
+    document.getElementById('btn-restart').addEventListener('click', () => {
+      document.querySelectorAll('.photo-card').forEach((card) => {
+        card.classList.remove('is-open');
+        const openBtn = card.querySelector('.envelope-closed');
+        if (openBtn) openBtn.setAttribute('aria-expanded', 'false');
+      });
+      goToPage(1);
+    });
+
+    /* ============================================================
+       BACKGROUND DREAMY: BINTANG KECIL, SPARKLE & FLOATING HEARTS
+       ============================================================ */
+    const canvas = document.getElementById('dreamy-canvas');
+    const ctx = canvas.getContext('2d');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let items = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function initParticles() {
+      const count = Math.min(34, Math.max(16, Math.floor(window.innerWidth / 44)));
+      items = Array.from({ length: count }, () => {
+        const roll = Math.random();
+        const type = roll < 0.4 ? 'heart' : roll < 0.72 ? 'sparkle' : 'star';
+        return {
+          type,
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          size: type === 'heart' ? 3.5 + Math.random() * 4 : 2 + Math.random() * 3.5,
+          speedY: 0.14 + Math.random() * 0.28,
+          driftX: (Math.random() - 0.5) * 0.2,
+          phase: Math.random() * Math.PI * 2,
+          baseAlpha: 0.18 + Math.random() * 0.35,
+        };
+      });
+    }
+
+    function drawHeart(x, y, s) {
+      ctx.beginPath();
+      const top = s * 0.3;
+      ctx.moveTo(x, y + top);
+      ctx.bezierCurveTo(x, y, x - s, y, x - s, y + top);
+      ctx.bezierCurveTo(x - s, y + (s + top) / 2, x, y + (s + top) / 1.25, x, y + s * 1.1);
+      ctx.bezierCurveTo(x, y + (s + top) / 1.25, x + s, y + (s + top) / 2, x + s, y + top);
+      ctx.bezierCurveTo(x + s, y, x, y, x, y + top);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function drawSparkle(x, y, s) {
+      ctx.beginPath();
+      ctx.moveTo(x, y - s * 1.4);
+      ctx.quadraticCurveTo(x, y, x + s * 1.4, y);
+      ctx.quadraticCurveTo(x, y, x, y + s * 1.4);
+      ctx.quadraticCurveTo(x, y, x - s * 1.4, y);
+      ctx.quadraticCurveTo(x, y, x, y - s * 1.4);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function renderAmbient(time = 0) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (const p of items) {
+        const twinkle = reducedMotion ? 1 : 0.6 + 0.4 * Math.sin(time * 0.002 + p.phase);
+        const alpha = p.baseAlpha * twinkle;
+
+        if (p.type === 'heart') {
+          ctx.fillStyle = `rgba(232, 180, 192, ${alpha})`;
+          drawHeart(p.x, p.y, p.size);
+        } else if (p.type === 'sparkle') {
+          ctx.fillStyle = `rgba(107, 35, 51, ${alpha * 0.65})`;
+          drawSparkle(p.x, p.y, p.size);
+        } else {
+          ctx.fillStyle = `rgba(255, 250, 246, ${Math.min(1, alpha + 0.25)})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size * 0.6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        if (!reducedMotion) {
+          p.y -= p.speedY;
+          p.x += p.driftX;
+          if (p.y < -18) {
+            p.y = canvas.height + 18;
+            p.x = Math.random() * canvas.width;
+          }
+          if (p.x < -18) p.x = canvas.width + 18;
+          if (p.x > canvas.width + 18) p.x = -18;
+        }
+      }
+
+      if (!reducedMotion) {
+        requestAnimationFrame(renderAmbient);
+      }
+    }
+
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+      initParticles();
+      if (reducedMotion) renderAmbient(0);
+    });
+
+    window.onload = () => {
+      resizeCanvas();
+      initParticles();
+      renderAmbient(0);
+    };
+  </script>
+</body>
+</html>
